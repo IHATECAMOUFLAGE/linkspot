@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linkspot Proxy</title>
+
+    <!-- Required scripts -->
+    <script src="/scram/scramjet.all.js"></script>
+    <script src="/baremux/index.js"></script>
+    <script src="/register-sw.js"></script>
+    <script src="/search.js"></script>
+    <script src="/index.js" defer></script>
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+        body {
+            margin: 0;
+            background: #0f0f11;
+            color: #e5e5e7;
+            font-family: "Inter", sans-serif;
+            overflow: hidden;
+        }
+
+        /* Top bar */
+        .topbar {
+            height: 56px;
+            background: #1a1a1d;
+            border-bottom: 1px solid #2b2b2f;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            z-index: 1000;
+            position: relative;
+        }
+
+        #sj-address {
+            width: 100%;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 6px;
+            border: 1px solid #2b2b2f;
+            background: #121214;
+            color: #e5e5e7;
+            font-size: 14px;
+            outline: none;
+        }
+
+        #sj-address::placeholder {
+            color: #8c8c91;
+        }
+
+        /* Error output */
+        #error-wrapper {
+            position: fixed;
+            top: 60px;
+            left: 16px;
+            z-index: 1000;
+        }
+
+        #sj-error {
+            color: #ff5c5c;
+            font-size: 14px;
+        }
+
+        #sj-error-code {
+            color: #8c8c91;
+            font-size: 12px;
+        }
+
+        /* FORCE the proxy iframe to fill the entire screen */
+        iframe#sj-frame {
+            position: fixed !important;
+            top: 56px !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: calc(100vh - 56px) !important;
+            border: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #000 !important;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Proxy top bar -->
+    <div class="topbar">
+        <form id="sj-form" style="flex: 1;">
+            <input id="sj-search-engine" type="hidden" value="https://www.google.com/search?q=%s">
+            <input id="sj-address" type="text" placeholder="Search or enter URL...">
+        </form>
+    </div>
+
+    <!-- Error display -->
+    <div id="error-wrapper">
+        <p id="sj-error"></p>
+        <pre id="sj-error-code"></pre>
+    </div>
+
+    <!-- Your index.js will append the iframe here -->
+</body>
+</html>

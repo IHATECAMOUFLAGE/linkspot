@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games</title>
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+        body {
+            margin: 0;
+            background: #0f0f11;
+            color: #e5e5e7;
+            font-family: "Inter", sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: #1a1a1d;
+            border: 1px solid #2b2b2f;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card:hover {
+            background: #222226;
+        }
+
+        .card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .card-title {
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Games</h1>
+
+    <div class="grid" id="games-grid"></div>
+
+    <script>
+        async function loadGames() {
+            try {
+                const res = await fetch("/games/config/games.json");
+                const games = await res.json();
+
+                const grid = document.getElementById("games-grid");
+
+                games.forEach(game => {
+                    const card = document.createElement("a");
+                    card.className = "card";
+                    card.href = "/games/" + game.link;
+
+                    card.innerHTML = `
+                        <img src="/games/${game.imgSrc}" alt="${game.title}">
+                        <div class="card-title">${game.title}</div>
+                    `;
+
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.error("Failed to load games.json", err);
+            }
+        }
+
+        loadGames();
+    </script>
+
+</body>
+</html>

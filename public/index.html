@@ -1,0 +1,160 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linkspot</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+        :root {
+            --bg: #0f0f11;
+            --panel: #1a1a1d;
+            --border: #2b2b2f;
+            --text: #e5e5e7;
+            --text-muted: #8c8c91;
+            --accent: #3d7bff;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            overflow: hidden;
+        }
+
+        /* TOP BAR (no search bar now) */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 56px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            width: 60px;
+            height: calc(100vh - 56px);
+            background: var(--panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding-top: 10px;
+            transition: width 0.2s ease;
+            overflow: hidden;
+            z-index: 1002;
+        }
+
+        .sidebar:hover {
+            width: 180px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 14px;
+            transition: background 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar-item:hover {
+            background: #2a2a2f;
+        }
+
+        .sidebar-icon {
+            font-size: 20px;
+            width: 22px;
+            text-align: center;
+            margin-right: 12px;
+            color: var(--text-muted);
+            transition: color 0.15s ease;
+        }
+
+        .sidebar-item:hover .sidebar-icon {
+            color: var(--text);
+        }
+
+        .sidebar-label {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .sidebar:hover .sidebar-label {
+            opacity: 1;
+        }
+
+        /* MEDIA IFRAME */
+        #media-frame {
+            position: fixed;
+            top: 56px;
+            left: 60px;
+            width: calc(100vw - 60px);
+            height: calc(100vh - 56px);
+            border: none;
+            background: #000;
+            z-index: 900;
+        }
+    </style>
+
+    <script>
+        function loadMedia(url) {
+            document.getElementById("media-frame").src = url;
+        }
+    </script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">Linkspot</div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <div class="sidebar-item" onclick="loadMedia('/youtube/')">
+            <i class="fa-brands fa-youtube sidebar-icon"></i>
+            <div class="sidebar-label">YouTube</div>
+        </div>
+
+        <div class="sidebar-item" onclick="loadMedia('/games/')">
+            <i class="fa-solid fa-gamepad sidebar-icon"></i>
+            <div class="sidebar-label">Games</div>
+        </div>
+
+        <div class="sidebar-item" onclick="loadMedia('/proxy.html')">
+            <i class="fa-solid fa-cloud sidebar-icon"></i>
+            <div class="sidebar-label">Proxy</div>
+        </div>
+
+    </div>
+
+    <!-- MEDIA IFRAME -->
+    <iframe id="media-frame"></iframe>
+
+</body>
+</html>
